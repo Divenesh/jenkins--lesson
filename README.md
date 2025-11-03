@@ -1,80 +1,139 @@
-# Jenkins Local CI/CD tutorial
+# 🧩 Jenkins Local CI/CD Tutorial
 
+## 🚀 Why Jenkins?
 
-Why Jenkins?
+There are many tools available for local CI/CD — such as **Travis CI**, **GitHub Actions**, and others.
+However, **Jenkins** stands out as a preferred choice due to its **simplicity**, **flexibility**, and **extensive support for customization**.
 
-There is alot tools for local CI/CD like Travis CI, Github Actions and etc. I prefer Jenkins as it simple and easy setup and supports extensive tools for customization.
+### ✅ Benefits of Jenkins
 
-Benefits from Jenkins
+1. Enables **local CI/CD** automation.
+2. Performs **periodic checks** on repository commits and pulls new changes automatically.
+3. Triggers builds **whenever a commit is pushed**.
+4. Can **build Docker images** and **host containers** directly.
 
-1. Able to achieve local CI/CD
-2. Periodic check on the repository commits and pull the code.
-3. Pull the repository whenever commits happens.
-4. Directly create Docker Images and host it.
+---
 
+## ⚙️ How to Run the Program
 
-How to Run the Program.
+### 1️⃣ Install Jenkins
 
-1. Install Jenkins
+Refer to the official Jenkins documentation for installation:
+🔗 [Jenkins Installation Guide](https://www.jenkins.io/download/)
 
-Visit the official Jenkins Documentation to install into your machine: https://www.jenkins.io/download/
+#### For macOS users:
 
-
-For mac users, it is recommended to use Homebrew:
-
+```bash
 brew install jenkins-lts
+```
 
+---
 
-2. Start the Jenkins server.
+### 2️⃣ Start the Jenkins Server
 
-Run the Jenkins server in the background.
+Run Jenkins in the background:
 
+```bash
 brew services start jenkins-lts
+```
 
+---
 
-3. Run the Web Application
+### 3️⃣ Run the Web Application
 
-    1. Navigate to http://localhost:8080
-    2. You will encounter Unlock Situation as image below.
+1. Navigate to [http://localhost:8080](http://localhost:8080)
 
-<img src='Images/Unlock-Jenkins.png'/>
+2. You will see the **Unlock Jenkins** screen as shown below:
+   
+   <img src = "Images/Unlock-Jenkins.png" height="400">
 
-    1. Copy the Admin password from the file stated in the path.
-    2. Install the suggested plugins.
-    3. Once installation completed, Create username, password and full name.
-    4. Now you successfully installed Jenkins into localhost.
+3. Copy the **Administrator password** from the file path displayed on the screen.
 
-1. Docker installation.
+4. Click **Install suggested plugins**.
 
-In some machine, Docker is not directly recognised in the Jenkins. Please refer to this link to modify the docker path in jenkins
+5. After installation, create your **username**, **password**, and **full name**.
 
-https://stackoverflow.com/questions/40043004/docker-command-not-found-mac-mini-only-happens-in-jenkins-shell-step-but-wo/58688536#58688536
+6. You’ve successfully installed Jenkins on your local machine!
 
-! Make sure docker installed in the machine.
+---
 
+### 4️⃣ Install Docker
 
-5. Creating Pipeline
+In some environments, Jenkins may not recognize the `docker` command automatically.
+If you encounter this issue, refer to the following solution:
 
-    1. Create New Item, enter the pipeline name and choose pipeline as the item type.
+🔗 [Fix “Docker command not found” in Jenkins (macOS)](https://stackoverflow.com/questions/40043004/docker-command-not-found-mac-mini-only-happens-in-jenkins-shell-step-but-wo/58688536#58688536)
 
-<img src='Images/Creating-New-Pipeline.png'/>
+> ⚠️ Ensure that Docker is properly installed and running on your system.
 
-    2. Setup the configurations as image below.
+---
 
-<img src='/'>
+### 5️⃣ Creating a Pipeline
 
-<img src='/'>
+1. Click **New Item** and enter a name for your pipeline.
 
-<img src='/'>
+2. Select **Pipeline** as the project type.
 
-! Select Build Periodically if you want to build in a specified time range.
-! Select Poll SCM for build after every post-hooks.
+    <img src = "Images/Creating-New-Pipeline.png" height="400">
 
-6. Creating JenkinsFile
+3. Configure the pipeline as shown:
 
+    <img src = "Images/Pipeline-Informations.png" height="400">
+    <img src = "Images/Pipeline-Information2.png" height="400">
 
+> 💡 **Tips:**
+>
+> * Enable **Build Periodically** to schedule builds at specific intervals.
+> * Enable **Poll SCM** to trigger builds after each commit or post-hook.
 
+<img src = "Images/Pipeline-Informations3.png" height="400">
 
+> 🔐 Add credentials if your repository is private (see Section 6).
 
+<img src = "Images/Pipeline-Informations4.png" height="400">
 
+---
 
+### 6️⃣ Creating Credentials
+
+1. Go to the **Credentials** section (accessible from the top-right user icon).
+
+2. Add your **repository credentials** and **Docker Hub credentials** as shown below:
+
+<img src = "Images/Create-Credential-Page.png" height="300">
+
+1. Once created, note down the **Credential ID** for Docker — it will be required later.
+
+<img src = "Images/Credential-Page.png" height="300">
+
+---
+
+### 7️⃣ Creating a Jenkinsfile
+
+A sample Jenkinsfile structure is shown below:
+
+<img src = "Images/Jenkinsfile.png" height="400">
+
+In your `Jenkinsfile`:
+
+* Update the **image name**, **container name**, and **credentials ID** as required.
+
+> 📄 For your convenience, the sample Jenkinsfile is included in this repository.
+
+---
+
+### 8️⃣ Deploy the Pipeline
+
+1. Once the `Jenkinsfile` is uploaded to your repository, Jenkins will:
+
+   * Pull the latest code.
+   * Build the project.
+   * Create and run a Docker image locally.
+
+<img src = "Images/Build.png" height="250">
+
+2. You can monitor build progress and history in the **Pipeline Dashboard**.
+
+<img src = "Images/Pipeline-Page-Builds.png" height="400">
+
+---
